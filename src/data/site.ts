@@ -10,7 +10,7 @@ export const site = {
   github: 'https://github.com/Rafail-Drakakis',
   url: 'https://rafail-drakakis.github.io',
   about:
-    "Junior SAP Developer at PwC Greece and Computer Science graduate from the University of Crete. Before that I shipped ML and geospatial systems at FORTH and YIOTIS, and built multi-tenant teaching platforms still used by real schools.",
+    "Junior SAP Developer at PwC Greece and Computer Science graduate from the University of Crete. At YIOTIS I built ML forecasting and competitive-intelligence tools; at FORTH I shipped geospatial and disaster-imagery systems. I also built multi-tenant teaching platforms still used by real schools.",
   openTo: 'Open to conversations about SAP delivery, full-stack platforms, and applied ML.',
 };
 
