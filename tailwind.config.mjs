@@ -12,9 +12,12 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['"Sora"', 'ui-sans-serif', 'sans-serif'],
-        display: ['"Syne"', 'ui-sans-serif', 'sans-serif'],
-        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+        sans: ['"Figtree"', 'ui-sans-serif', 'sans-serif'],
+        display: ['"Bricolage Grotesque"', 'ui-sans-serif', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+      },
+      letterSpacing: {
+        display: '-0.035em',
       },
       keyframes: {
         'fade-up': {
