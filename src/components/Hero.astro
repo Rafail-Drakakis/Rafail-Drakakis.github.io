@@ -1,0 +1,42 @@
+---
+import { site } from '../data/site';
+---
+
+<section class="relative overflow-hidden px-6 pb-20 pt-16 md:pb-28 md:pt-24" id="hero">
+  <div class="pointer-events-none absolute -left-24 top-8 h-80 w-80 rounded-full bg-teal-400/10 blur-3xl" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -right-10 bottom-0 h-72 w-72 rounded-full bg-cyan-400/10 blur-3xl" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-6xl">
+    <p class="reveal mb-5 font-mono text-xs font-medium uppercase tracking-[0.22em] text-teal-400">
+      {site.location} · PwC Greece
+    </p>
+    <h1 class="reveal reveal-delay-1 mb-5 font-display text-5xl font-extrabold tracking-tight text-white md:text-7xl">
+      <span class="text-gradient">{site.name}</span>
+    </h1>
+    <p class="reveal reveal-delay-2 mb-10 max-w-2xl text-lg leading-relaxed text-slate-400 md:text-xl">
+      {site.tagline}
+    </p>
+    <div class="reveal reveal-delay-3 flex flex-wrap gap-3">
+      <a
+        href="#projects"
+        class="inline-flex items-center gap-2 rounded-xl bg-teal-400 px-6 py-3 text-sm font-semibold text-ink-950 transition-all hover:bg-teal-300 hover:shadow-lg hover:shadow-teal-400/20"
+      >
+        View projects
+      </a>
+      <a
+        href="#contact"
+        class="inline-flex items-center gap-2 rounded-xl border border-teal-800/80 px-6 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-teal-400 hover:text-teal-300"
+      >
+        Contact
+      </a>
+      <a
+        href={`${import.meta.env.BASE_URL}CV.pdf`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-xl border border-slate-700 px-6 py-3 text-sm font-semibold text-slate-200 transition-colors hover:border-teal-500 hover:text-teal-300"
+      >
+        Download CV
+      </a>
+    </div>
+  </div>
+</section>

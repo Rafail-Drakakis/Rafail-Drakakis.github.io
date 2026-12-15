@@ -1,0 +1,40 @@
+---
+import { skills, languages, interests } from '../data/skills';
+---
+
+<div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+  {
+    skills.map((group) => (
+      <div class="surface-card p-6 transition-colors hover:border-teal-700/50">
+        <h3 class="mb-4 font-mono text-xs font-semibold uppercase tracking-wider text-teal-400">{group.title}</h3>
+        <div class="flex flex-wrap gap-2">
+          {group.items.map((item) => (
+            <span class="rounded-md bg-ink-800 px-3 py-1.5 text-sm text-slate-300">{item}</span>
+          ))}
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<div class="mt-8 grid gap-5 md:grid-cols-2">
+  <div class="surface-card p-6">
+    <h3 class="mb-4 font-mono text-xs font-semibold uppercase tracking-wider text-teal-400">Languages</h3>
+    <div class="space-y-3">
+      {
+        languages.map((lang) => (
+          <div>
+            <span class="text-xs font-medium uppercase text-slate-500">{lang.level}</span>
+            <p class="text-slate-300">{lang.items.join(', ')}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+  <div class="surface-card p-6">
+    <h3 class="mb-4 font-mono text-xs font-semibold uppercase tracking-wider text-teal-400">Interests</h3>
+    <div class="flex flex-wrap gap-2">
+      {interests.map((item) => <span class="rounded-md bg-ink-800 px-3 py-1.5 text-sm text-slate-300">{item}</span>)}
+    </div>
+  </div>
+</div>

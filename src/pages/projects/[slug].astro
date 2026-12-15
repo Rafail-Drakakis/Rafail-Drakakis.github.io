@@ -1,0 +1,87 @@
+---
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { caseStudies, projectImagePath } from '../../data/projects';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return caseStudies.map((study) => ({
+    params: { slug: study.slug },
+    props: { study },
+  }));
+}
+
+const { study } = Astro.props;
+const imageFile = path.join(process.cwd(), 'public', 'images', 'projects', `${study.slug}.webp`);
+const hasImage = existsSync(imageFile);
+const imageSrc = projectImagePath(study.slug);
+const title = `${study.title} — Case Study | ${site.name}`;
+const ogImage = hasImage ? `${site.url}${imageSrc}` : undefined;
+---
+
+<BaseLayout title={title} description={study.summary} ogImage={ogImage}>
+  <Header />
+  <main id="main" class="px-6 py-16 md:py-20">
+    <article class="mx-auto max-w-3xl">
+      <a href="/#projects" class="mb-8 inline-flex items-center gap-2 text-sm text-teal-400 hover:text-teal-300">
+        ← Back to projects
+      </a>
+      <p class="mb-3 font-mono text-xs uppercase tracking-widest text-teal-400">Case study</p>
+      <h1 class="mb-4 font-display text-4xl font-bold text-white md:text-5xl">{study.title}</h1>
+      <p class="mb-8 text-lg text-slate-400">{study.summary}</p>
+
+      {
+        hasImage && (
+          <div class="mb-10 overflow-hidden rounded-2xl border border-teal-900/40">
+            <img src={imageSrc} alt={`${study.title} screenshot`} width="1200" height="630" class="h-auto w-full object-cover" loading="eager" />
+          </div>
+        )
+      }
+
+      <div class="mb-10 flex flex-wrap gap-3">
+        {
+          study.url && (
+            <a href={study.url} target="_blank" rel="noopener noreferrer" class="rounded-xl bg-teal-400 px-5 py-2.5 text-sm font-semibold text-ink-950 hover:bg-teal-300">
+              Visit live site
+            </a>
+          )
+        }
+      </div>
+
+      <section class="mb-10">
+        <h2 class="mb-3 font-display text-xl font-semibold text-white">Problem</h2>
+        <p class="leading-relaxed text-slate-300">{study.problem}</p>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="mb-3 font-display text-xl font-semibold text-white">Approach</h2>
+        <ul class="space-y-3">
+          {
+            study.approach.map((item) => (
+              <li class="flex gap-3 text-slate-300">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-400" aria-hidden="true" />
+                <span class="leading-relaxed">{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="mb-10">
+        <h2 class="mb-3 font-display text-xl font-semibold text-white">Outcome</h2>
+        <p class="leading-relaxed text-slate-300">{study.outcome}</p>
+      </section>
+
+      <section>
+        <h2 class="mb-4 font-display text-xl font-semibold text-white">Stack</h2>
+        <div class="flex flex-wrap gap-2">
+          {study.stack.map((tech) => <span class="rounded-md bg-ink-800 px-3 py-1.5 font-mono text-sm text-slate-300">{tech}</span>)}
+        </div>
+      </section>
+    </article>
+  </main>
+  <Footer />
+</BaseLayout>
