@@ -2,7 +2,7 @@ export const site = {
   name: 'Rafail Drakakis',
   title: 'Rafail Drakakis — Junior SAP Developer @ PwC',
   description:
-    'Junior SAP Developer at PwC Greece. Computer Science graduate with experience delivering ML pipelines, geospatial tools, and production web applications.',
+    'Junior SAP Developer at PwC Greece. CS graduate building production platforms, ML pipelines, and geospatial tools.',
   tagline: 'Junior SAP Developer @ PwC · CS Graduate · Software Engineer',
   location: 'Athens, Greece',
   email: 'rafaildrakakis123@gmail.com',
@@ -10,7 +10,7 @@ export const site = {
   github: 'https://github.com/Rafail-Drakakis',
   url: 'https://rafail-drakakis.github.io',
   about:
-    "I'm a Junior SAP Developer at PwC Greece and a Computer Science graduate from the University of Crete (2022–2026). Previously I built end-to-end ML and geospatial systems at FORTH and YIOTIS, and production teaching platforms used by real schools — from satellite imagery classifiers to multi-tenant web apps.",
+    "Junior SAP Developer at PwC Greece and Computer Science graduate from the University of Crete. Before that I shipped ML and geospatial systems at FORTH and YIOTIS, and built multi-tenant teaching platforms still used by real schools.",
   openTo: 'Open to conversations about SAP delivery, full-stack platforms, and applied ML.',
 };
 
