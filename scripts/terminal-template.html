@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(ellipse at top, #12302a 0%, #070b0a 55%);
+      font-family: "JetBrains Mono", "SF Mono", ui-monospace, monospace;
+    }
+    .window {
+      width: 1120px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #1f3d36;
+      box-shadow: 0 30px 80px rgba(0,0,0,.45);
+      background: #0c1412;
+    }
+    .titlebar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      background: #13201c;
+      border-bottom: 1px solid #1f3d36;
+      color: #94a3b8;
+      font-size: 13px;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .r { background: #ff5f56; }
+    .y { background: #ffbd2e; }
+    .g { background: #27c93f; }
+    .title { margin-left: 8px; color: #5eead4; }
+    pre {
+      padding: 22px 24px 28px;
+      color: #e2e8f0;
+      font-size: 14px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      min-height: 420px;
+    }
+    .prompt { color: #2dd4bf; }
+    .cmd { color: #f8fafc; }
+    .muted { color: #64748b; }
+    .ok { color: #86efac; }
+    .warn { color: #fde68a; }
+  </style>
+</head>
+<body>
+  <div class="window">
+    <div class="titlebar">
+      <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+      <span class="title" id="title">terminal</span>
+    </div>
+    <pre id="body"></pre>
+  </div>
+  <script>
+    const params = new URLSearchParams(location.search);
+    document.getElementById('title').textContent = params.get('title') || 'terminal';
+    const raw = params.get('b64');
+    if (raw) {
+      document.getElementById('body').textContent = atob(raw);
+    }
+  </script>
+</body>
+</html>
