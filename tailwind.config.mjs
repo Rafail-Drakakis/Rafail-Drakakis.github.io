@@ -13,11 +13,8 @@ export default {
       },
       fontFamily: {
         sans: ['"Figtree"', 'ui-sans-serif', 'sans-serif'],
-        display: ['"Bricolage Grotesque"', 'ui-sans-serif', 'sans-serif'],
+        display: ['"Outfit"', 'ui-sans-serif', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
-      },
-      letterSpacing: {
-        display: '-0.035em',
       },
       keyframes: {
         'fade-up': {
