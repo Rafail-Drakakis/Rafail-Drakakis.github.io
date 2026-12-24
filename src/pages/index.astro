@@ -22,7 +22,22 @@ const volunteerExperience = experience.filter((e) => e.type === 'volunteer');
     <Hero />
 
     <Section id="about" title="About">
-      <p class="max-w-3xl text-lg leading-relaxed text-slate-300">{site.about}</p>
+      <div class="max-w-3xl">
+        <p class="text-lg leading-relaxed text-slate-300">{site.about}</p>
+        <ul class="mt-6 space-y-4">
+          {
+            site.aboutWork.map((item) => (
+              <li class="flex gap-3">
+                <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-400" aria-hidden="true" />
+                <p class="text-lg leading-relaxed text-slate-300">
+                  <span class="font-semibold text-white">{item.company}</span>{' — '}{item.summary}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-6 text-lg leading-relaxed text-slate-300">{site.aboutProjects}</p>
+      </div>
     </Section>
 
     <Section id="experience" title="Experience" subtitle="Professional roles and contributions">
