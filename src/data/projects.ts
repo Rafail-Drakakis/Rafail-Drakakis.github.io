@@ -115,7 +115,7 @@ export const projects: Project[] = [
     slug: 'event-management-system',
     title: 'Event Management System',
     description:
-      'Full-stack booking platform with authentication, event creation, and ticket reservations.',
+      'Flask and SQLite booking app for events, tickets, reservations, and revenue stats.',
     github: `${GITHUB_BASE}/Event-management-system`,
     tags: ['Python', 'Flask', 'SQLite'],
     featured: false,
@@ -150,6 +150,36 @@ export const projects: Project[] = [
     tags: ['Python', 'pandas', 'statsmodels'],
     featured: false,
     gradient: 'from-indigo-600 to-violet-900',
+  },
+  {
+    slug: 'grainsignal',
+    title: 'GrainSignal',
+    description:
+      'Local research UI for Euronext milling-wheat outlooks, with walk-forward checks and a FastAPI forecast service.',
+    github: `${GITHUB_BASE}/Internship-projects`,
+    tags: ['Python', 'FastAPI', 'React', 'XGBoost'],
+    featured: false,
+    gradient: 'from-yellow-600 to-amber-900',
+  },
+  {
+    slug: 'jotis-competition',
+    title: 'Jotis Competition Tools',
+    description:
+      'Competition-study database, supermarket price scrape, and a document-grounded local chatbot for Greek product sheets.',
+    github: `${GITHUB_BASE}/Internship-projects`,
+    tags: ['Python', 'FastAPI', 'SQLite', 'Playwright'],
+    featured: false,
+    gradient: 'from-rose-600 to-red-900',
+  },
+  {
+    slug: 'natural-disaster-classifier',
+    title: 'Natural Disaster Classifier',
+    description:
+      'EfficientNet photo classifier with a Flask map UI and Sentinel-2 before/after change detection.',
+    github: `${GITHUB_BASE}/Natural-disaster-classifier`,
+    tags: ['Python', 'PyTorch', 'Flask', 'OpenCV'],
+    featured: false,
+    gradient: 'from-orange-600 to-stone-900',
   },
 ];
 
